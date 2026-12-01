@@ -8,6 +8,15 @@
 
 <style>
 
+:root {
+  --color1: #FFFFFF;
+  --color2: #FFFFFF;
+  --color3: #AAAAAA;
+  --color4: #666666;
+  --font1: system-ui;
+  --font2: sans-serif;
+}
+
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
@@ -17,8 +26,8 @@ html, body {
   margin: 0;
   padding: 0;
   background: transparent;
-  color: white;
-  font-family: system-ui, sans-serif;
+  color: var(--color1);
+  font-family: var(--font1), var(--font2);
 }
 
 body {
@@ -38,11 +47,20 @@ body {
 .title {
   font-size: 23px;
   font-weight: 750;
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .subtitle {
   font-size: 12px;
-  color: #999;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin-top: 3px;
 }
 
@@ -75,6 +93,11 @@ body {
   font-size: 13px;
   font-weight: 750;
   font-variant-numeric: tabular-nums;
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* REFRESH BUTTON */
@@ -98,7 +121,11 @@ body {
 
 .section {
   font-size: 13px;
-  color: #aaa;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-weight: 650;
   margin: 20px 0 10px;
   text-transform: uppercase;
@@ -108,7 +135,7 @@ body {
 /* QUEST CARDS */
 
 .quest {
-  background: rgba(35,35,35,.78);
+  background: rgba(35,35,35,.55);
   border: 1px solid rgba(255,255,255,.08);
   border-radius: 17px;
   padding: 14px;
@@ -129,11 +156,20 @@ body {
 .quest-name {
   font-size: 14px;
   font-weight: 650;
+  color: var(--color1);
+  background: linear-gradient(90deg, var(--color1) 0%, var(--color2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .quest-description {
   font-size: 11px;
-  color: #999;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin-top: 3px;
 }
 
@@ -150,7 +186,11 @@ body {
   justify-content: space-between;
   gap: 8px;
   font-size: 11px;
-  color: #aaa;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   margin-top: 13px;
 }
 
@@ -164,7 +204,7 @@ body {
 
 .fill {
   height: 100%;
-  background: #fff;
+  background: var(--color1);
   border-radius: 20px;
   transition: width .3s ease;
 }
@@ -185,7 +225,11 @@ body {
 
 .reward {
   font-size: 12px;
-  color: #aaa;
+  color: var(--color3);
+  background: linear-gradient(90deg, var(--color3) 0%, var(--color4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -212,7 +256,7 @@ body {
 }
 
 .not-ready {
-  color: #777;
+  color: var(--color3);
   font-size: 11px;
 }
 
@@ -220,14 +264,14 @@ body {
 
 .empty {
   text-align: center;
-  color: #999;
+  color: var(--color3);
   padding: 30px 10px;
   font-size: 13px;
 }
 
 .status {
   text-align: center;
-  color: #888;
+  color: var(--color3);
   font-size: 11px;
   padding: 12px;
 }
@@ -276,6 +320,98 @@ body {
 <div class="status" id="status"></div>
 
 <script>
+
+// URL CUSTOMIZATION (COLORS & FONTS)
+
+const genericFonts = [
+  "serif",
+  "sans-serif",
+  "monospace",
+  "cursive",
+  "fantasy",
+  "system-ui",
+  "ui-serif",
+  "ui-sans-serif",
+  "ui-monospace",
+  "ui-rounded",
+  "emoji",
+  "math",
+  "fangsong"
+];
+
+function getHexColor(value, fallback) {
+  if (!value) return fallback;
+  value = value.trim().replace(/^#/, "");
+  if (/^[0-9a-fA-F]{3}$/.test(value)) {
+    value = value.split("").map(c => c + c).join("");
+  }
+  if (/^[0-9a-fA-F]{6}$/.test(value)) {
+    return "#" + value.toUpperCase();
+  }
+  return fallback;
+}
+
+function parseRawFont(value, fallback) {
+  if (!value) return fallback;
+  try {
+    value = decodeURIComponent(value.trim());
+  } catch (e) {
+    return fallback;
+  }
+  if (!value || /[;{}<>]/.test(value)) {
+    return fallback;
+  }
+  return value;
+}
+
+function formatCssFont(rawFont) {
+  if (genericFonts.includes(rawFont.toLowerCase())) {
+    return rawFont;
+  }
+  return '"' + rawFont.replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+}
+
+function loadGoogleFontIfNeeded(rawFont) {
+  if (!rawFont || genericFonts.includes(rawFont.toLowerCase())) return;
+  const systemFonts = ["arial", "segoe ui", "helvetica", "times new roman", "verdana", "georgia", "courier new"];
+  if (systemFonts.includes(rawFont.toLowerCase())) return;
+
+  const fontId = "gfont-" + rawFont.toLowerCase().replace(/\s+/g, "-");
+  if (!document.getElementById(fontId)) {
+    const link = document.createElement("link");
+    link.id = fontId;
+    link.rel = "stylesheet";
+    link.href = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(rawFont)}:wght@400;600;700&display=swap`;
+    document.head.appendChild(link);
+  }
+}
+
+function applyURLCustomization() {
+  const parts = window.location.hash.replace(/^#/, "").split("/");
+  const rawFont1 = parseRawFont(parts[4], "system-ui");
+  const rawFont2 = parseRawFont(parts[5], "sans-serif");
+
+  loadGoogleFontIfNeeded(rawFont1);
+  loadGoogleFontIfNeeded(rawFont2);
+
+  const color1 = getHexColor(parts[0], "#FFFFFF");
+  const color2 = getHexColor(parts[1], "#FFFFFF");
+  const color3 = getHexColor(parts[2], "#AAAAAA");
+  const color4 = getHexColor(parts[3], "#666666");
+  const font1 = formatCssFont(rawFont1);
+  const font2 = formatCssFont(rawFont2);
+
+  const root = document.documentElement;
+  root.style.setProperty("--color1", color1);
+  root.style.setProperty("--color2", color2);
+  root.style.setProperty("--color3", color3);
+  root.style.setProperty("--color4", color4);
+  root.style.setProperty("--font1", font1);
+  root.style.setProperty("--font2", font2);
+}
+
+applyURLCustomization();
+window.addEventListener("hashchange", applyURLCustomization);
 
 // DAILY QUESTS API
 
